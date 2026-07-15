@@ -1,0 +1,35 @@
+.countdown {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  background: #06110f;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+}
+
+.countdown-label {
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.countdown-clock {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-clear);
+  letter-spacing: 0.05em;
+}
+
+.countdown-urgent .countdown-clock {
+  color: var(--color-alert);
+  animation: clock-blink 1s step-start infinite;
+}
+
+@keyframes clock-blink {
+  50% {
+    opacity: 0.55;
+  }
+}

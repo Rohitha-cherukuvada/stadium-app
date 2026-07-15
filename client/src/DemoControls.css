@@ -1,0 +1,70 @@
+.demo-controls {
+  position: fixed;
+  bottom: var(--space-4);
+  right: var(--space-4);
+  z-index: 50;
+}
+
+.demo-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-bg-raised-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.demo-panel {
+  position: absolute;
+  bottom: 44px;
+  right: 0;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  width: 220px;
+  box-shadow: var(--shadow-panel);
+}
+
+.demo-title {
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin: 0 0 var(--space-2);
+}
+
+.demo-row {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.demo-row select {
+  flex: 1;
+  min-width: 0;
+  background: var(--color-bg-raised-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  padding: var(--space-1) var(--space-2);
+}
+
+.demo-row button {
+  background: var(--color-bg-raised-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  padding: var(--space-1) var(--space-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.demo-row button:hover {
+  border-color: var(--color-accent);
+}

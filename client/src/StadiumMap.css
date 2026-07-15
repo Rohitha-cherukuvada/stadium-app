@@ -1,0 +1,143 @@
+.stadium-map-wrap {
+  position: relative;
+  width: 100%;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-panel);
+}
+
+.stadium-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-edge {
+  stroke: var(--color-border);
+  stroke-width: 3;
+}
+
+/* The signature element: an animated, glowing wayfinding line, like an
+   illuminated arrow on real stadium signage guiding you to your seat. */
+.map-route-line {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px var(--color-accent));
+  stroke-dasharray: 14 10;
+  animation: route-flow 1.2s linear infinite;
+}
+
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.map-tile {
+  cursor: default;
+  transition: transform 0.15s ease;
+}
+
+.map-tile[role="button"] {
+  cursor: pointer;
+}
+
+.map-tile[role="button"]:hover,
+.map-tile[role="button"]:focus-visible {
+  transform: translateY(-2px);
+}
+
+.map-tile-bg {
+  stroke-width: 2;
+}
+
+.status-clear .map-tile-bg {
+  fill: var(--color-bg-raised-2);
+  stroke: var(--color-clear);
+}
+.status-watch .map-tile-bg {
+  fill: var(--color-bg-raised-2);
+  stroke: var(--color-watch);
+}
+.status-alert .map-tile-bg {
+  fill: var(--color-bg-raised-2);
+  stroke: var(--color-alert);
+  filter: drop-shadow(0 0 8px var(--color-alert-glow));
+}
+
+.map-tile.on-route .map-tile-bg {
+  stroke-width: 3;
+}
+
+.map-tile.is-current .map-tile-bg {
+  stroke-width: 3;
+  stroke-dasharray: 4 3;
+}
+
+.map-tile-name {
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: 20px;
+  fill: var(--color-text);
+}
+
+.map-tile-pct {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  fill: var(--color-text-muted);
+}
+
+.status-alert .map-tile-pct {
+  fill: var(--color-alert);
+  font-weight: 700;
+}
+.status-watch .map-tile-pct {
+  fill: var(--color-watch);
+}
+
+.map-tile-you {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  fill: var(--color-accent);
+}
+
+.map-legend {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.status-clear {
+  background: var(--color-clear);
+}
+.legend-dot.status-watch {
+  background: var(--color-watch);
+}
+.legend-dot.status-alert {
+  background: var(--color-alert);
+}

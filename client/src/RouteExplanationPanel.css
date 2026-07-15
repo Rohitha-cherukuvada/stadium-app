@@ -1,0 +1,113 @@
+.explain-panel {
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-clear);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-panel);
+  animation: panel-reveal 0.35s ease;
+}
+
+/* The "scoreboard flip" reveal — a quick vertical squash-and-settle,
+   evoking a physical flap display updating, rather than a generic fade. */
+@keyframes panel-reveal {
+  0% {
+    transform: scaleY(0.85);
+    opacity: 0;
+  }
+  60% {
+    transform: scaleY(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.explain-panel.urgency-watch {
+  border-left-color: var(--color-watch);
+}
+
+.explain-panel.urgency-reroute_alert {
+  border-left-color: var(--color-alert);
+  box-shadow: 0 0 0 1px var(--color-alert-glow), var(--shadow-panel);
+}
+
+.explain-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.explain-eyebrow {
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.urgency-watch .explain-eyebrow {
+  color: var(--color-watch);
+}
+.urgency-reroute_alert .explain-eyebrow {
+  color: var(--color-alert);
+}
+
+.explain-confidence {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.confidence-high {
+  color: var(--color-clear);
+  border-color: var(--color-clear);
+}
+
+.explain-alert-banner {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-alert);
+  margin: 0 0 var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.explain-mock-banner {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #0b1f1c;
+  background: var(--color-watch);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  margin: 0 0 var(--space-3);
+  display: inline-block;
+}
+
+.explain-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.explain-meta {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.explain-loading .explain-text,
+.explain-empty .explain-text {
+  color: var(--color-text-muted);
+}
